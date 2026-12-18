@@ -1,0 +1,691 @@
+{
+  "info": {
+    "_postman_id": "a7b8c9d0-1234-4567-89ab-cdef01234567",
+    "name": "POS Warung Klontong Haji Lubis — REST API v1",
+    "description": "Koleksi Postman lengkap untuk seluruh endpoint Backend REST API POS Web Warung Klontong Haji Lubis (/api/v1).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "productId",
+      "value": "PRD-001",
+      "type": "string"
+    },
+    {
+      "key": "barcode",
+      "value": "8992753210011",
+      "type": "string"
+    },
+    {
+      "key": "transactionId",
+      "value": "TRX-20261016-001",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "USR-002",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check",
+      "item": [
+        {
+          "name": "Health Check & Store Info",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Authentication & Account",
+      "item": [
+        {
+          "name": "Login (Simpan Token Otomatis)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res && res.success && res.data && res.data.token) {",
+                  "  pm.collectionVariables.set('token', res.data.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Get Current User Profile (/me)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "me"]
+            }
+          }
+        },
+        {
+          "name": "Change Own Password",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"current_password\": \"admin123\",\n  \"new_password\": \"adminBaru2026\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/password",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "password"]
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/logout",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "logout"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Dashboard & Analitik",
+      "item": [
+        {
+          "name": "Get Dashboard Summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/dashboard/summary",
+              "host": ["{{baseUrl}}"],
+              "path": ["dashboard", "summary"]
+            }
+          }
+        },
+        {
+          "name": "Get Dashboard Charts (7_DAYS)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/dashboard/charts?period=7_DAYS",
+              "host": ["{{baseUrl}}"],
+              "path": ["dashboard", "charts"],
+              "query": [
+                {
+                  "key": "period",
+                  "value": "7_DAYS"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Dashboard Charts (4_WEEKS)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/dashboard/charts?period=4_WEEKS",
+              "host": ["{{baseUrl}}"],
+              "path": ["dashboard", "charts"],
+              "query": [
+                {
+                  "key": "period",
+                  "value": "4_WEEKS"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Categories & Products",
+      "item": [
+        {
+          "name": "List Categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["categories"]
+            }
+          }
+        },
+        {
+          "name": "List Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products?q=&category_id=&low_stock=false&page=1&limit=50",
+              "host": ["{{baseUrl}}"],
+              "path": ["products"],
+              "query": [
+                { "key": "q", "value": "" },
+                { "key": "category_id", "value": "" },
+                { "key": "low_stock", "value": "false" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "50" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lookup Product by Barcode",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products/barcode/{{barcode}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "barcode", "{{barcode}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Product by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products/{{productId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "{{productId}}"]
+            }
+          }
+        },
+        {
+          "name": "Create Product (Pemilik/Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"MNM-003\",\n  \"barcode\": \"8996001500011\",\n  \"product_name\": \"Kopi Kapal Api Special Mix 10x25g\",\n  \"category_id\": 2,\n  \"cost_price\": 16500,\n  \"selling_price\": 20000,\n  \"stock\": 15,\n  \"min_stock\": 5,\n  \"unit\": \"renceng\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/products",
+              "host": ["{{baseUrl}}"],
+              "path": ["products"]
+            }
+          }
+        },
+        {
+          "name": "Update Product (Pemilik/Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"SMB-001\",\n  \"barcode\": \"8992753210011\",\n  \"product_name\": \"Beras Rojolele Super 5kg\",\n  \"category_id\": 1,\n  \"cost_price\": 65000,\n  \"selling_price\": 73000,\n  \"min_stock\": 5,\n  \"unit\": \"karung\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/products/{{productId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "{{productId}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Product (Pemilik/Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products/{{productId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "{{productId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. POS Transactions",
+      "item": [
+        {
+          "name": "List Transactions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/transactions?status=&start_date=&end_date=&q=&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["transactions"],
+              "query": [
+                { "key": "status", "value": "" },
+                { "key": "start_date", "value": "" },
+                { "key": "end_date", "value": "" },
+                { "key": "q", "value": "" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Transaction Detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/transactions/{{transactionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["transactions", "{{transactionId}}"]
+            }
+          }
+        },
+        {
+          "name": "Checkout POS Transaction",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_name\": \"Ibu Fatimah\",\n  \"payment_method\": \"Tunai\",\n  \"cash_paid\": 50000,\n  \"items\": [\n    { \"product_id\": \"PRD-006\", \"qty\": 5 },\n    { \"product_id\": \"PRD-004\", \"qty\": 2 }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/transactions",
+              "host": ["{{baseUrl}}"],
+              "path": ["transactions"]
+            }
+          }
+        },
+        {
+          "name": "Cancel / Void Transaction (Pemilik/Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cancel_reason\": \"Uang pembeli ternyata kurang\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/transactions/{{transactionId}}/cancel",
+              "host": ["{{baseUrl}}"],
+              "path": ["transactions", "{{transactionId}}", "cancel"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Stock Management (Pemilik/Admin)",
+      "item": [
+        {
+          "name": "List Stock Mutations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/stock/mutations?product_id=&type=&page=1&limit=50",
+              "host": ["{{baseUrl}}"],
+              "path": ["stock", "mutations"],
+              "query": [
+                { "key": "product_id", "value": "" },
+                { "key": "type", "value": "" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "50" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Record Stock Inbound (Barang Masuk)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product_id\": \"PRD-001\",\n  \"qty\": 10,\n  \"source\": \"Agen Beras Cipinang\",\n  \"notes\": \"Kulakan rutin mingguan\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/stock/inbound",
+              "host": ["{{baseUrl}}"],
+              "path": ["stock", "inbound"]
+            }
+          }
+        },
+        {
+          "name": "Record Stock Opname (Penyesuaian Fisik)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product_id\": \"PRD-007\",\n  \"final_stock\": 3,\n  \"reason\": \"Kemasan rusak digigit tikus\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/stock/opname",
+              "host": ["{{baseUrl}}"],
+              "path": ["stock", "opname"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Reports (Pemilik/Admin)",
+      "item": [
+        {
+          "name": "Sales Report",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reports/sales?start_date=2026-10-01&end_date=2026-10-16",
+              "host": ["{{baseUrl}}"],
+              "path": ["reports", "sales"],
+              "query": [
+                { "key": "start_date", "value": "2026-10-01" },
+                { "key": "end_date", "value": "2026-10-16" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Export Sales Report (CSV)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reports/export?format=csv&start_date=2026-10-01&end_date=2026-10-16",
+              "host": ["{{baseUrl}}"],
+              "path": ["reports", "export"],
+              "query": [
+                { "key": "format", "value": "csv" },
+                { "key": "start_date", "value": "2026-10-01" },
+                { "key": "end_date", "value": "2026-10-16" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. WhatsApp Simulation (Pemilik/Admin)",
+      "item": [
+        {
+          "name": "Get WhatsApp Config",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/whatsapp/config",
+              "host": ["{{baseUrl}}"],
+              "path": ["whatsapp", "config"]
+            }
+          }
+        },
+        {
+          "name": "Update WhatsApp Config",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"active_number\": \"0812-9876-5432\",\n  \"owner_name\": \"Haji Lubis (Pemilik)\",\n  \"gateway_status\": \"Terhubung (Simulasi Lokal)\",\n  \"notify_owner_on_sale\": true,\n  \"notify_daily_summary\": true,\n  \"notify_low_stock\": true,\n  \"notify_stock_inbound\": true,\n  \"send_customer_receipt\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/whatsapp/config",
+              "host": ["{{baseUrl}}"],
+              "path": ["whatsapp", "config"]
+            }
+          }
+        },
+        {
+          "name": "List WhatsApp Logs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/whatsapp/logs?page=1&limit=50",
+              "host": ["{{baseUrl}}"],
+              "path": ["whatsapp", "logs"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "50" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Manual WhatsApp Log",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"msg_type\": \"Rekap Harian\",\n  \"recipient_name\": \"Haji Lubis (Pemilik)\",\n  \"recipient_phone\": \"0812-9876-5432\",\n  \"summary\": \"Uji kirim pesan simulasi manual\",\n  \"content\": \"Halo Haji Lubis, ini pesan simulasi POS.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/whatsapp/logs",
+              "host": ["{{baseUrl}}"],
+              "path": ["whatsapp", "logs"]
+            }
+          }
+        },
+        {
+          "name": "Clear WhatsApp Logs",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/whatsapp/logs",
+              "host": ["{{baseUrl}}"],
+              "path": ["whatsapp", "logs"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "9. Users & Audit Logs (Pemilik/Admin)",
+      "item": [
+        {
+          "name": "List Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["users"]
+            }
+          }
+        },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Budi Santoso\",\n  \"username\": \"kasir2\",\n  \"password\": \"kasir123\",\n  \"user_role\": \"Kasir\",\n  \"email\": \"budi.kasir@warungdemo.id\",\n  \"phone\": \"0812-0000-1111\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["users"]
+            }
+          }
+        },
+        {
+          "name": "Update User Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"account_status\": \"Aktif\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users/{{userId}}/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "{{userId}}", "status"]
+            }
+          }
+        },
+        {
+          "name": "Reset User Password",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"new_password\": \"passwordBaru123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users/{{userId}}/password",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "{{userId}}", "password"]
+            }
+          }
+        },
+        {
+          "name": "List Audit Logs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/audit-logs?limit=50",
+              "host": ["{{baseUrl}}"],
+              "path": ["audit-logs"],
+              "query": [
+                { "key": "limit", "value": "50" }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

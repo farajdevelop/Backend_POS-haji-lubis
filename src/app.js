@@ -9,10 +9,15 @@ import v1Routes from './routes/index.js';
 
 const app = express();
 
+const allowedOrigins = env.corsOrigin
+  .split(',')
+  .map((item) => item.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
 app.use(helmet());
 app.use(
   cors({
-    origin: env.corsOrigin,
+    origin: allowedOrigins.length <= 1 ? allowedOrigins[0] : allowedOrigins,
     credentials: true,
   })
 );
